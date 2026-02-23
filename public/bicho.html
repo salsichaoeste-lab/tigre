@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Jogo do Bicho • Educação Jurídica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* ===== SCROLLBAR ESTILIZADA ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(30, 30, 45, 0.5);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      border-radius: 10px;
+      border: 2px solid rgba(255, 87, 34, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #ff7043, #ffa726);
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    /* Firefox */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #ff5722 #1e1e30;
+    }
+
+    /* App Container */
+    .app-container {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #14141f 0%, #1a1a2c 100%);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Mobile */
+    .app-header {
+      background: rgba(20, 20, 35, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 87, 34, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff8a5c, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .header-title p {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .help-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border: 1px solid rgba(255,87,34,0.3);
+      transition: all 0.2s;
+    }
+
+    .help-icon:active {
+      background: rgba(255,87,34,0.3);
+      transform: scale(0.95);
+    }
+
+    .profile-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 87, 34, 0.4);
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: transform 0.2s;
+    }
+
+    .profile-icon:active {
+      transform: scale(0.95);
+    }
+
+    /* Content Area */
+    .app-content {
+      flex: 1;
+      padding: 1rem 1.25rem 2rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 70px);
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Legal Banner */
+    .legal-badge {
+      background: rgba(255, 193, 7, 0.1);
+      border-left: 4px solid #ffc107;
+      padding: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      color: #ffd966;
+      margin: 1rem 0;
+    }
+
+    /* Forms */
+    input, select, textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(30, 30, 45, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      color: white;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #ff8a5c;
+      background: rgba(40, 40, 60, 0.9);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.875rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      color: white;
+      box-shadow: 0 8px 16px -6px rgba(255, 87, 34, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 8px -3px rgba(255, 87, 34, 0.6);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #3a3a55, #2a2a40);
+      box-shadow: none;
+      border: 1px solid #5a5a7a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ff5722;
+      box-shadow: none;
+      color: #ff5722;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #2e7d32, #4caf50);
+    }
+
+    .btn-small {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+      width: auto;
+    }
+
+    /* Saldo */
+    .saldo-card {
+      background: linear-gradient(145deg, #2a6d3a, #1e4a2a);
+      border-radius: 24px;
+      padding: 1.25rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 20px -10px #1e4a2a80;
+      border: 1px solid #4caf7f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .add-credits-btn {
+      background: rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      width: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Grid responsivo */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 380px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      color: white;
+    }
+
+    .tab:not(.active) {
+      background: rgba(255,255,255,0.05);
+      color: #aaa;
+    }
+
+    /* Animal grid */
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.75rem;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .animal-card {
+      background: rgba(255,255,255,0.03);
+      border-radius: 20px;
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      border: 1px solid rgba(255,140,0,0.2);
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .animal-card:hover, .animal-card:active {
+      transform: translateY(-2px);
+      border-color: #ff5722;
+      background: rgba(255,87,34,0.1);
+    }
+
+    .animal-card.selected {
+      border: 2px solid #ff5722;
+      background: rgba(255,87,34,0.15);
+      box-shadow: 0 0 15px rgba(255,87,34,0.3);
+    }
+
+    .animal-emoji {
+      font-size: 2rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+      margin-bottom: 0.25rem;
+    }
+
+    .animal-card strong {
+      display: block;
+      color: #ffa64d;
+      font-size: 0.75rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: #1e1e30;
+      border-radius: 32px;
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 1px solid #ff572240;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      position: sticky;
+      top: 0;
+      background: #1e1e30;
+      padding-bottom: 0.5rem;
+      z-index: 10;
+    }
+
+    .modal-header h2 {
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #ff8a5c, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Histórico e Bilhetes */
+    .bilhete-card {
+      background: linear-gradient(145deg, #2a2a3c, #1a1a2a);
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(255,87,34,0.2);
+      position: relative;
+    }
+
+    .bilhete-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .bilhete-numero {
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffa64d;
+    }
+
+    .bilhete-status {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .status-pendente { background: #ff9800; color: black; }
+    .status-ganhou { background: #4caf50; }
+    .status-perdeu { background: #f44336; }
+
+    .bilhete-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+      font-size: 0.75rem;
+    }
+
+    .bilhete-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Tabelas */
+    .table-container {
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    th {
+      background: #2a2a3c;
+      color: #ffb347;
+      font-weight: 600;
+      padding: 0.5rem;
+      position: sticky;
+      top: 0;
+    }
+
+    td {
+      padding: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    /* Decifrar Sonhos */
+    .dream-input {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .dream-result {
+      background: linear-gradient(135deg, #ff572220, #ff980020);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid #ff5722;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Info boxes */
+    .info-box {
+      background: rgba(255,87,34,0.1);
+      border-left: 4px solid #ff5722;
+      padding: 0.75rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+    }
+
+    .multipliers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .multiplier-item {
+      background: rgba(255,255,255,0.05);
+      padding: 0.75rem;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .multiplier-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffa64d;
+    }
+
+    /* Credit options */
+    .credit-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .credit-option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,87,34,0.3);
+      border-radius: 16px;
+      padding: 0.75rem 0.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .credit-option:hover, .credit-option.selected {
+      background: rgba(255,87,34,0.2);
+      border-color: #ff5722;
+    }
+
+    .credit-option .value {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffa64d;
+    }
+
+    .credit-option .price {
+      font-size: 0.7rem;
+      color: #aaa;
+    }
+
+    .pix-qrcode-simulado {
+      background: linear-gradient(135deg, #2a2a3c, #1a1a2c);
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1rem 0;
+      border: 2px dashed #ff5722;
+    }
+
+    .pix-qrcode-simulado .pix-code {
+      font-family: monospace;
+      background: #0f0f1a;
+      padding: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      word-break: break-all;
+      margin: 0.5rem 0;
+    }
+
+    .pix-key {
+      background: rgba(255,87,34,0.1);
+      border: 1px dashed #ff5722;
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 1rem 0;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    .pix-badge {
+      background: #33cc66;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .animal-info-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .animal-info-emoji {
+      font-size: 4rem;
+      background: rgba(255,87,34,0.2);
+      padding: 1rem;
+      border-radius: 40px;
+    }
+
+    .animal-info-stats {
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .small-note {
+      font-size: 0.7rem;
+      color: #aaa;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  
+  <!-- Header com ícone de ajuda -->
+  <div class="app-header">
+    <div class="header-title">
+      <h1>🐘 Jogo do Bicho • Lex</h1>
+      <p>Projeto Faculdade de Direito</p>
+    </div>
+    <div class="header-actions">
+      <div class="help-icon" onclick="abrirModalAjuda()">❓</div>
+      <div class="profile-icon" onclick="abrirPerfil()" id="profileInitial">👤</div>
+    </div>
+  </div>
+
+  <div class="app-content">
+    
+    <!-- AVISO LEGAL -->
+    <div class="legal-badge">
+      ⚖️ <strong>Uso acadêmico:</strong> Contravenção penal (Decreto-Lei 3.688/41, art. 58). Apenas simulação sem valor real.
+    </div>
+
+    <!-- SEÇÃO CADASTRO -->
+    <div id="cadastro-section" class="card">
+      <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">🎭 Acesso</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <input type="text" id="nome" placeholder="Seu nome" value="Visitante">
+        <input type="email" id="email" placeholder="E-mail" value="demo@email.com">
+        <input type="text" id="telefone" placeholder="Telefone" value="">
+        <button onclick="cadastrarOuLogar()">Entrar na simulação</button>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div id="main-content" class="hidden">
+
+      <!-- Saldo -->
+      <div class="saldo-card" id="saldo">
+        <span>💰 1000 créditos</span>
+        <button class="add-credits-btn" onclick="abrirModalCompraCredits()">+ Adicionar</button>
+      </div>
+
+      <!-- Tabs principais -->
+      <div class="tabs">
+        <div class="tab active" onclick="mudarTabPrincipal('apostas')" id="tabApostas">🎯 Apostar</div>
+        <div class="tab" onclick="mudarTabPrincipal('bilhetes')" id="tabBilhetes">🎫 Meus Bilhetes</div>
+        <div class="tab" onclick="mudarTabPrincipal('sorteios')" id="tabSorteios">📊 Sorteios</div>
+        <div class="tab" onclick="mudarTabPrincipal('sonhos')" id="tabSonhos">🌙 Decifrar Sonhos</div>
+      </div>
+
+      <!-- CONTEÚDO: APOSTAS -->
+      <div id="tabApostasContent">
+        <div class="grid-2" style="margin-bottom: 1rem;">
+          <button onclick="abrirModalAposta()" style="background: linear-gradient(135deg, #ff5722, #ff9800);">
+            🎯 Nova Aposta
+          </button>
+          <button onclick="abrirModalTransferencia()" class="btn-secondary">
+            💸 Transferir
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">🦁 Animais disponíveis</h3>
+          <p class="small-note" style="margin-bottom: 0.5rem;">Clique para ver informações detalhadas</p>
+          <div class="animal-grid" id="tabela-animais"></div>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO: MEUS BILHETES -->
+      <div id="tabBilhetesContent" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>🎫 Meus Bilhetes</h3>
+            <button onclick="abrirModalAposta()" class="btn-small btn-success">+ Novo</button>
+          </div>
+          
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; overflow-x: auto;">
+            <button onclick="filtrarBilhetes('todos')" class="btn-small btn-secondary">Todos</button>
+            <button onclick="filtrarBilhetes('pendente')" class="btn-small btn-secondary">Pendentes</button>
+            <button onclick="filtrarBilhetes('ganhou')" class="btn-small btn-secondary">Ganhos</button>
+            <button onclick="filtrarBilhetes('perdeu')" class="btn-small btn-secondary">Perdidos</button>
+          </div>
+
+          <div id="lista-bilhetes" style="max-height: 400px; overflow-y: auto; padding-right: 4px;"></div>
+          <p class="small-note" id="bilhetes-empty" style="display: none;">Nenhum bilhete encontrado</p>
+        </div>
+
+        <div class="card">
+          <h4>📊 Estatísticas</h4>
+          <div class="grid-3" style="margin-top: 0.5rem;">
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; font-weight: 700;" id="stats-total">0</div>
+              <div style="font-size: 0.65rem;">Total</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; font-weight: 700; color: #4caf50;" id="stats-ganhos">0</div>
+              <div style="font-size: 0.65rem;">Ganhos</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 1.2rem; font-weight: 700; color: #ff9800;" id="stats-pendentes">0</div>
+              <div style="font-size: 0.65rem;">Pendentes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO: SORTEIOS -->
+      <div id="tabSorteiosContent" class="hidden">
+        <div class="card">
+          <h3>🏆 Loteria Federal - Últimos Sorteios</h3>
+          <p class="small-note">Resultados oficiais para fins educativos</p>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concurso</th>
+                  <th>Data</th>
+                  <th>1º Prêmio</th>
+                  <th>2º Prêmio</th>
+                  <th>3º Prêmio</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-federal"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏅 Últimos Ganhadores</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ganhador</th>
+                  <th>Prêmio</th>
+                  <th>Valor</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-ganhadores"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📅 Próximos Sorteios</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Concurso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>14/02/2026</td><td>09:20</td><td>PPT</td></tr>
+                <tr><td>14/02/2026</td><td>11:00</td><td>PTM</td></tr>
+                <tr><td>14/02/2026</td><td>14:00</td><td>PTV</td></tr>
+                <tr><td>14/02/2026</td><td>16:00</td><td>PT</td></tr>
+                <tr><td>14/02/2026</td><td>19:00</td><td>Federal</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO: DECIFRAR SONHOS -->
+      <div id="tabSonhosContent" class="hidden">
+        <div class="card">
+          <h3>🌙 Decifrador de Sonhos</h3>
+          <p class="small-note">Descubra os números da sorte baseados nos seus sonhos</p>
+
+          <div class="dream-input">
+            <label style="display: block; margin-bottom: 0.5rem;">O que você sonhou?</label>
+            <textarea id="dreamText" rows="3" placeholder="Ex: sonhei com cobra, água, cachorro correndo..." style="margin-bottom: 1rem;"></textarea>
+            
+            <div class="grid-2">
+              <button onclick="decifrarSonho()" class="btn-success">🔮 Decifrar</button>
+              <button onclick="limparSonho()" class="btn-outline">Limpar</button>
+            </div>
+          </div>
+
+          <div id="dreamResult" class="dream-result hidden">
+            <h4 style="margin-bottom: 0.5rem;">✨ Números da sorte:</h4>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;" id="dreamNumbers"></div>
+            
+            <h4 style="margin-bottom: 0.5rem;">🦁 Animais relacionados:</h4>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="dreamAnimals"></div>
+            
+            <p class="small-note" style="margin-top: 1rem;">Use estes números em suas apostas</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>📖 Guia Rápido de Sonhos</h4>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Sonho</th><th>Animal</th><th>Números</th></tr></thead>
+              <tbody>
+                <tr><td>Cobra</td><td>Cobra</td><td>33-36</td></tr>
+                <tr><td>Cachorro</td><td>Cachorro</td><td>17-20</td></tr>
+                <tr><td>Dinheiro</td><td>Vaca</td><td>97-00</td></tr>
+                <tr><td>Água</td><td>Jacaré</td><td>57-60</td></tr>
+                <tr><td>Fogo</td><td>Leão</td><td>61-64</td></tr>
+                <tr><td>Voo</td><td>Águia</td><td>05-08</td></tr>
+                <tr><td>Gato</td><td>Gato</td><td>53-56</td></tr>
+                <tr><td>Cavalo</td><td>Cavalo</td><td>41-44</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- fim main-content -->
+  </div> <!-- fim app-content -->
+
+  <!-- MODAL DE AJUDA -->
+  <div id="modalAjuda" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>❓ Central de Ajuda</h2>
+        <button class="close-btn" onclick="fecharModalAjuda()">✕</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="mudarTabAjuda('regras')" id="tabRegras">📚 Regras</div>
+        <div class="tab" onclick="mudarTabAjuda('premiacoes')" id="tabPremiacoes">💰 Prêmios</div>
+        <div class="tab" onclick="mudarTabAjuda('dicas')" id="tabDicas">💡 Dicas</div>
+      </div>
+
+      <div id="ajudaRegrasContent">
+        <div class="info-box">
+          <strong>🎯 Como funciona o Jogo do Bicho</strong>
+          <p style="margin-top: 0.5rem;">O Jogo do Bicho é baseado em 25 animais, cada um associado a 4 dezenas (00 a 99). Os sorteios acontecem diariamente com 5 prêmios (1º ao 5º).</p>
+        </div>
+
+        <h4 style="margin: 1rem 0 0.5rem;">📌 Tipos de Aposta:</h4>
+        
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Grupo (Animal)</strong>
+          <p style="font-size: 0.8rem;">Aposta no animal. Ganha se o grupo do animal sorteado no 1º prêmio for o escolhido. Paga 18x o valor apostado no 1º prêmio, ou 3x nos outros prêmios.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Dezena</strong>
+          <p style="font-size: 0.8rem;">Aposta nos dois últimos dígitos. Paga 60x o valor apostado se acertar a dezena em qualquer prêmio.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Centena</strong>
+          <p style="font-size: 0.8rem;">Aposta nos três últimos dígitos. Paga 600x o valor apostado se acertar a centena no 1º prêmio.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Milhar</strong>
+          <p style="font-size: 0.8rem;">Aposta nos quatro dígitos. Paga 4.000x o valor apostado se acertar a milhar no 1º prêmio.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Duque de Dezena</strong>
+          <p style="font-size: 0.8rem;">Aposta em duas dezenas diferentes. Ganha se ambas forem sorteadas entre os 5 prêmios. Paga 200x.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Terno de Dezena</strong>
+          <p style="font-size: 0.8rem;">Aposta em três dezenas diferentes. Ganha se todas forem sorteadas entre os 5 prêmios. Paga 3.000x.</p>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <strong style="color: #ffa64d;">Duque de Grupo</strong>
+          <p style="font-size: 0.8rem;">Aposta em dois grupos diferentes. Ganha se ambos forem sorteados entre os 5 prêmios. Paga 30x.</p>
+        </div>
+      </div>
+
+      <div id="ajudaPremiacoesContent" class="hidden">
+        <div class="multipliers-grid">
+          <div class="multiplier-item">
+            <div class="multiplier-value">18x</div>
+            <div style="font-size: 0.7rem;">Grupo (1º)</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">3x</div>
+            <div style="font-size: 0.7rem;">Grupo (outros)</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">60x</div>
+            <div style="font-size: 0.7rem;">Dezena</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">600x</div>
+            <div style="font-size: 0.7rem;">Centena</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">4.000x</div>
+            <div style="font-size: 0.7rem;">Milhar</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">200x</div>
+            <div style="font-size: 0.7rem;">Duque Dezena</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">3.000x</div>
+            <div style="font-size: 0.7rem;">Terno Dezena</div>
+          </div>
+          <div class="multiplier-item">
+            <div class="multiplier-value">30x</div>
+            <div style="font-size: 0.7rem;">Duque Grupo</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>📊 Exemplo de Cálculo:</strong>
+          <p style="margin-top: 0.5rem;">Aposta de R$10 no grupo Pavão (19) no 1º prêmio → Se ganhar: R$10 × 18 = R$180</p>
+          <p>Aposta de R$10 na dezena 50 → Se ganhar em qualquer prêmio: R$10 × 60 = R$600</p>
+        </div>
+      </div>
+
+      <div id="ajudaDicasContent" class="hidden">
+        <div class="info-box">
+          <strong>💡 Dicas para Iniciantes</strong>
+          <ul style="margin-top: 0.5rem; padding-left: 1.5rem; font-size: 0.8rem;">
+            <li>Comece com apostas simples no grupo</li>
+            <li>Observe os animais que mais saem</li>
+            <li>Use o decifrador de sonhos para inspiração</li>
+            <li>Aposte com responsabilidade - use apenas créditos virtuais</li>
+            <li>Acompanhe os resultados da Federal</li>
+          </ul>
+        </div>
+
+        <h4 style="margin: 1rem 0 0.5rem;">📈 Animais mais sorteados (2026)</h4>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Animal</th><th>Grupo</th><th>Frequência</th></tr></thead>
+            <tbody>
+              <tr><td>Pavão</td><td>19</td><td>8x no mês</td></tr>
+              <tr><td>Vaca</td><td>25</td><td>7x no mês</td></tr>
+              <tr><td>Cavalo</td><td>11</td><td>6x no mês</td></tr>
+              <tr><td>Águia</td><td>02</td><td>5x no mês</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INFORMAÇÕES DO ANIMAL -->
+  <div id="modalAnimalInfo" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="animalInfoTitle">Informações do Animal</h2>
+        <button class="close-btn" onclick="fecharModalAnimalInfo()">✕</button>
+      </div>
+
+      <div id="animalInfoContent"></div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem;">
+        <button onclick="fecharModalAnimalInfo()" class="btn-outline">Fechar</button>
+        <button onclick="apostarAnimalInfo()" id="btnApostarAnimal" class="btn-success">Apostar neste animal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE APOSTA -->
+  <div id="modalAposta" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎯 Nova Aposta</h2>
+        <button class="close-btn" onclick="fecharModalAposta()">✕</button>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Escolha o animal:</label>
+        <div class="animal-grid" style="max-height: 250px;" id="modal-animais-grid"></div>
+      </div>
+
+      <div style="margin: 1rem 0;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Tipo de aposta:</label>
+        <select id="modalTipo" style="margin-bottom: 0.75rem;" onchange="mudarTipoAposta()">
+          <option value="grupo">Grupo (Animal) – 18x</option>
+          <option value="dezena">Dezena – 60x</option>
+          <option value="centena">Centena – 600x</option>
+          <option value="milhar">Milhar – 4000x</option>
+          <option value="duqueDezena">Duque de Dezena – 200x</option>
+          <option value="ternoDezena">Terno de Dezena – 3000x</option>
+          <option value="duqueGrupo">Duque de Grupo – 30x</option>
+        </select>
+
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Valor (créditos):</label>
+        <input type="number" id="modalValor" min="1" value="10" style="margin-bottom: 0.75rem;">
+
+        <div id="modalNumeroField">
+          <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Números (separados por vírgula):</label>
+          <input type="text" id="modalNumero" placeholder="Ex: 19 ou 23,45,67">
+        </div>
+
+        <p id="modalAnimalSelecionado" style="margin: 0.5rem 0; font-size: 0.8rem; color: #ffa64d;">Nenhum animal selecionado</p>
+      </div>
+
+      <button onclick="confirmarAposta()">Confirmar Aposta</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE TRANSFERÊNCIA -->
+  <div id="modalTransferencia" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>💸 Transferência</h2>
+        <button class="close-btn" onclick="fecharModalTransferencia()">✕</button>
+      </div>
+
+      <div style="margin: 1rem 0;">
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Tipo:</label>
+        <select id="transferenciaTipo" style="margin-bottom: 1rem;">
+          <option value="pix">PIX (simulado)</option>
+          <option value="interna">Entre usuários</option>
+        </select>
+
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Chave PIX / Destino:</label>
+        <input type="text" id="transferenciaDestino" placeholder="email@exemplo.com" style="margin-bottom: 1rem;">
+
+        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.8rem;">Valor:</label>
+        <input type="number" id="transferenciaValor" min="1" value="50" style="margin-bottom: 1rem;">
+
+        <p id="transferenciaStatus" style="font-size: 0.8rem; color: #ffa64d;"></p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+        <button onclick="fecharModalTransferencia()" class="btn-outline">Cancelar</button>
+        <button onclick="confirmarTransferencia()">Transferir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE COMPRA DE CRÉDITOS -->
+  <div id="modalCompraCredits" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>💰 Adquirir Créditos</h2>
+        <button class="close-btn" onclick="fecharModalCompraCredits()">✕</button>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <span class="pix-badge">PIX SIMULADO</span>
+        <p style="font-size: 0.8rem; color: #ccc; margin-top: 0.5rem;">Escolha o pacote de créditos</p>
+      </div>
+
+      <div class="credit-options" id="creditOptions">
+        <div class="credit-option" onclick="selecionarPacote(100, 5)" id="pacote100">
+          <div class="value">100</div>
+          <div class="price">R$ 5,00</div>
+        </div>
+        <div class="credit-option" onclick="selecionarPacote(250, 10)" id="pacote250">
+          <div class="value">250</div>
+          <div class="price">R$ 10,00</div>
+        </div>
+        <div class="credit-option" onclick="selecionarPacote(500, 18)" id="pacote500">
+          <div class="value">500</div>
+          <div class="price">R$ 18,00</div>
+        </div>
+        <div class="credit-option" onclick="selecionarPacote(1000, 30)" id="pacote1000">
+          <div class="value">1000</div>
+          <div class="price">R$ 30,00</div>
+        </div>
+        <div class="credit-option" onclick="selecionarPacote(2500, 60)" id="pacote2500">
+          <div class="value">2500</div>
+          <div class="price">R$ 60,00</div>
+        </div>
+        <div class="credit-option" onclick="selecionarPacote(5000, 100)" id="pacote5000">
+          <div class="value">5000</div>
+          <div class="price">R$ 100,00</div>
+        </div>
+      </div>
+
+      <div class="pix-qrcode-simulado" id="pixSimulado" style="display: none;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📱</div>
+        <div style="background: white; width: 120px; height: 120px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; border-radius: 20px;">
+          <span style="color: black; font-size: 0.7rem; text-align: center;">QR CODE<br>SIMULADO</span>
+        </div>
+        <div class="pix-code" id="pixCode">00020126580014br.gov.bcb.pix0136simulado@educacional.com520400005303986540410.005802BR5913Jogo do Bicho6008Sao Paulo62070503***6304E1B3</div>
+        <button onclick="copiarChavePix()" class="btn-secondary" style="margin-top: 0.5rem; padding: 0.5rem;">📋 Copiar chave PIX</button>
+      </div>
+
+      <div id="compraStatus" style="margin: 1rem 0; text-align: center; min-height: 40px;"></div>
+
+      <button onclick="simularPagamentoPix()" class="btn-success" id="btnSimularPagamento" style="margin-top: 0.5rem;" disabled>
+        💳 Simular Pagamento
+      </button>
+
+      <p class="small-note" style="margin-top: 1rem;">⚠️ Simulação educacional - nenhum pagamento real é processado</p>
+    </div>
+  </div>
+
+  <!-- MODAL DE PERFIL -->
+  <div id="modalPerfil" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>👤 Meu Perfil</h2>
+        <button class="close-btn" onclick="fecharPerfil()">✕</button>
+      </div>
+
+      <div style="margin-bottom: 1.5rem; text-align: center;">
+        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff5722, #ff9800); border-radius: 40px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; margin: 0 auto 1rem; border: 3px solid rgba(255,255,255,0.2);" id="modalAvatar">👤</div>
+        <h3 id="modalNome" style="font-size: 1.3rem;">Carregando...</h3>
+        <p id="modalEmail" style="color: #aaa; font-size: 0.8rem;"></p>
+        <p id="modalTelefone" style="color: #aaa; font-size: 0.8rem; margin-top: 0.25rem;"></p>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="mudarTabPerfil('dados')" id="tabDados">📊 Dados</div>
+        <div class="tab" onclick="mudarTabPerfil('pix')" id="tabPix">💳 PIX</div>
+        <div class="tab" onclick="mudarTabPerfil('historico')" id="tabHistorico">📋 Histórico</div>
+      </div>
+
+      <div id="tabDadosContent">
+        <div class="card" style="padding: 1rem;">
+          <div class="stat-row"><span>Saldo atual:</span> <strong id="modalSaldo">1000</strong></div>
+          <div class="stat-row"><span>Total apostado:</span> <strong id="modalTotalApostado">0</strong></div>
+          <div class="stat-row"><span>Total ganho:</span> <strong id="modalTotalGanho">0</strong></div>
+          <div class="stat-row"><span>Total compras:</span> <strong id="modalTotalCompras">R$ 0,00</strong></div>
+          <div class="stat-row"><span>Último acesso:</span> <strong id="modalUltimoAcesso">hoje</strong></div>
+        </div>
+      </div>
+
+      <div id="tabPixContent" class="hidden">
+        <div style="margin: 1rem 0;">
+          <div class="pix-badge">Minha chave PIX</div>
+          <div id="pixDisplay" class="pix-key">Nenhuma chave cadastrada</div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+            <select id="tipoChavePix">
+              <option value="cpf">CPF</option>
+              <option value="email">E-mail</option>
+              <option value="telefone">Telefone</option>
+              <option value="aleatoria">Chave aleatória</option>
+            </select>
+            <input type="text" id="valorChavePix" placeholder="Digite sua chave">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <button onclick="salvarChavePix()" class="btn-secondary">Salvar</button>
+              <button onclick="removerChavePix()" class="btn-outline">Remover</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabHistoricoContent" class="hidden">
+        <div style="max-height: 300px; overflow-y: auto; padding-right: 4px;" id="modalHistoricoLista"></div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+        <button onclick="fecharPerfil()" style="flex: 2;">Fechar</button>
+        <button onclick="logout()" class="btn-outline" style="flex: 1;">Sair</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === TODOS OS 25 ANIMAIS COM INFORMAÇÕES COMPLETAS ===
+  const animais = [
+    {grupo:1, nome:"Avestruz", dezenas:[1,2,3,4], emoji:"🐦", 
+     historia:"O Avestruz é o primeiro grupo do jogo. Representa sorte e velocidade. É um dos animais mais populares.",
+     curiosidades:"• Dezenas: 01 a 04\n• Letra A\n• Frequência: 4x por mês\n• Corresponde ao elemento Ar",
+     frequencia:"Aparece em média 4x por mês nos sorteios"},
+     
+    {grupo:2, nome:"Águia", dezenas:[5,6,7,8], emoji:"🦅",
+     historia:"A Águia simboliza visão e poder. É considerada um animal de sorte para negócios.",
+     curiosidades:"• Dezenas: 05 a 08\n• Letra B\n• Frequência: 5x por mês\n• Elemento Ar",
+     frequencia:"Aparece em média 5x por mês"},
+     
+    {grupo:3, nome:"Burro", dezenas:[9,10,11,12], emoji:"🐴",
+     historia:"O Burro representa persistência. Apesar do nome, é considerado um animal de sorte.",
+     curiosidades:"• Dezenas: 09 a 12\n• Letra C\n• Frequência: 3x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:4, nome:"Borboleta", dezenas:[13,14,15,16], emoji:"🦋",
+     historia:"A Borboleta simboliza transformação e renovação. Muito associada a mudanças positivas.",
+     curiosidades:"• Dezenas: 13 a 16\n• Letra D\n• Frequência: 4x por mês\n• Elemento Ar",
+     frequencia:"Aparece em média 4x por mês"},
+     
+    {grupo:5, nome:"Cachorro", dezenas:[17,18,19,20], emoji:"🐕",
+     historia:"O Cachorro representa lealdade e amizade. É um dos animais mais queridos do jogo.",
+     curiosidades:"• Dezenas: 17 a 20\n• Letra E\n• Frequência: 6x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 6x por mês"},
+     
+    {grupo:6, nome:"Cabra", dezenas:[21,22,23,24], emoji:"🐐",
+     historia:"A Cabra simboliza fertilidade e abundância. Muito associada a prêmios em dinheiro.",
+     curiosidades:"• Dezenas: 21 a 24\n• Letra F\n• Frequência: 3x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:7, nome:"Carneiro", dezenas:[25,26,27,28], emoji:"🐑",
+     historia:"O Carneiro representa mansidão e paz. É um animal de sorte para jogadores calmos.",
+     curiosidades:"• Dezenas: 25 a 28\n• Letra G\n• Frequência: 2x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 2x por mês"},
+     
+    {grupo:8, nome:"Camelo", dezenas:[29,30,31,32], emoji:"🐪",
+     historia:"O Camelo simboliza resistência e capacidade de suportar dificuldades.",
+     curiosidades:"• Dezenas: 29 a 32\n• Letra H\n• Frequência: 1x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 1x por mês"},
+     
+    {grupo:9, nome:"Cobra", dezenas:[33,34,35,36], emoji:"🐍",
+     historia:"A Cobra representa sabedoria e perigo. É um dos animais mais temidos e respeitados.",
+     curiosidades:"• Dezenas: 33 a 36\n• Letra I\n• Frequência: 4x por mês\n• Elemento Água",
+     frequencia:"Aparece em média 4x por mês"},
+     
+    {grupo:10, nome:"Coelho", dezenas:[37,38,39,40], emoji:"🐇",
+     historia:"O Coelho simboliza fertilidade e prosperidade. Muito associado à Páscoa e renovação.",
+     curiosidades:"• Dezenas: 37 a 40\n• Letra J\n• Frequência: 5x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 5x por mês"},
+     
+    {grupo:11, nome:"Cavalo", dezenas:[41,42,43,44], emoji:"🐎",
+     historia:"O Cavalo representa força e liberdade. É um dos animais mais nobres do jogo.",
+     curiosidades:"• Dezenas: 41 a 44\n• Letra K\n• Frequência: 7x por mês\n• Elemento Fogo",
+     frequencia:"Aparece em média 7x por mês"},
+     
+    {grupo:12, nome:"Elefante", dezenas:[45,46,47,48], emoji:"🐘",
+     historia:"O Elefante simboliza sabedoria, memória e boa sorte. Muito respeitado no jogo.",
+     curiosidades:"• Dezenas: 45 a 48\n• Letra L\n• Frequência: 3x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:13, nome:"Galo", dezenas:[49,50,51,52], emoji:"🐓",
+     historia:"O Galo representa vigilância e pontualidade. Anuncia o início do dia.",
+     curiosidades:"• Dezenas: 49 a 52\n• Letra M\n• Frequência: 6x por mês\n• Elemento Fogo",
+     frequencia:"Aparece em média 6x por mês"},
+     
+    {grupo:14, nome:"Gato", dezenas:[53,54,55,56], emoji:"🐱",
+     historia:"O Gato simboliza mistério e intuição. Tem 7 vidas, trazendo sorte renovada.",
+     curiosidades:"• Dezenas: 53 a 56\n• Letra N\n• Frequência: 5x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 5x por mês"},
+     
+    {grupo:15, nome:"Jacaré", dezenas:[57,58,59,60], emoji:"🐊",
+     historia:"O Jacaré representa ferocidade e sobrevivência. Animal das águas, traz mistério.",
+     curiosidades:"• Dezenas: 57 a 60\n• Letra O\n• Frequência: 2x por mês\n• Elemento Água",
+     frequencia:"Aparece em média 2x por mês"},
+     
+    {grupo:16, nome:"Leão", dezenas:[61,62,63,64], emoji:"🦁",
+     historia:"O Leão é o rei da selva. Representa liderança, coragem e poder.",
+     curiosidades:"• Dezenas: 61 a 64\n• Letra P\n• Frequência: 4x por mês\n• Elemento Fogo",
+     frequencia:"Aparece em média 4x por mês"},
+     
+    {grupo:17, nome:"Macaco", dezenas:[65,66,67,68], emoji:"🐒",
+     historia:"O Macaco simboliza esperteza e agilidade. É brincalhão e traz sorte inesperada.",
+     curiosidades:"• Dezenas: 65 a 68\n• Letra Q\n• Frequência: 5x por mês\n• Elemento Ar",
+     frequencia:"Aparece em média 5x por mês"},
+     
+    {grupo:18, nome:"Porco", dezenas:[69,70,71,72], emoji:"🐷",
+     historia:"O Porco representa prosperidade e abundância. Muito associado a dinheiro.",
+     curiosidades:"• Dezenas: 69 a 72\n• Letra R\n• Frequência: 4x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 4x por mês"},
+     
+    {grupo:19, nome:"Pavão", dezenas:[73,74,75,76], emoji:"🦚",
+     historia:"O Pavão simboliza beleza e ostentação. Suas penas trazem sorte e proteção.",
+     curiosidades:"• Dezenas: 73 a 76\n• Letra S\n• Frequência: 6x por mês\n• Elemento Ar",
+     frequencia:"Aparece em média 6x por mês"},
+     
+    {grupo:20, nome:"Peru", dezenas:[77,78,79,80], emoji:"🦃",
+     historia:"O Peru representa fartura. Muito associado a festas e celebrações.",
+     curiosidades:"• Dezenas: 77 a 80\n• Letra T\n• Frequência: 3x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:21, nome:"Touro", dezenas:[81,82,83,84], emoji:"🐂",
+     historia:"O Touro simboliza força, trabalho duro e determinação.",
+     curiosidades:"• Dezenas: 81 a 84\n• Letra U\n• Frequência: 4x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 4x por mês"},
+     
+    {grupo:22, nome:"Tigre", dezenas:[85,86,87,88], emoji:"🐯",
+     historia:"O Tigre representa poder e ferocidade. É um dos animais mais fortes.",
+     curiosidades:"• Dezenas: 85 a 88\n• Letra V\n• Frequência: 2x por mês\n• Elemento Fogo",
+     frequencia:"Aparece em média 2x por mês"},
+     
+    {grupo:23, nome:"Urso", dezenas:[89,90,91,92], emoji:"🐻",
+     historia:"O Urso simboliza força e proteção. É um animal de sorte para jogadores pacientes.",
+     curiosidades:"• Dezenas: 89 a 92\n• Letra W\n• Frequência: 3x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:24, nome:"Veado", dezenas:[93,94,95,96], emoji:"🦌",
+     historia:"O Veado representa delicadeza e agilidade. É um animal de sorte para corridas.",
+     curiosidades:"• Dezenas: 93 a 96\n• Letra X\n• Frequência: 3x por mês\n• Elemento Ar",
+     frequencia:"Aparece em média 3x por mês"},
+     
+    {grupo:25, nome:"Vaca", dezenas:[97,98,99,0], emoji:"🐮",
+     historia:"A Vaca simboliza prosperidade e fartura. Muito associada a dinheiro e abundância.",
+     curiosidades:"• Dezenas: 97, 98, 99, 00\n• Letra Y\n• Frequência: 5x por mês\n• Elemento Terra",
+     frequencia:"Aparece em média 5x por mês"}
+  ];
+
+  // Dados da Federal
+  const sorteiosFederal = [
+    {concurso: 5842, data: "13/02/2026", p1: "0473", p2: "8550", p3: "0772"},
+    {concurso: 5841, data: "10/02/2026", p1: "3474", p2: "7234", p3: "5092"},
+    {concurso: 5840, data: "07/02/2026", p1: "6715", p2: "5344", p3: "0290"},
+    {concurso: 5839, data: "03/02/2026", p1: "4899", p2: "0473", p3: "8550"},
+    {concurso: 5838, data: "31/01/2026", p1: "3474", p2: "7234", p3: "5092"}
+  ];
+
+  const ultimosGanhadores = [
+    {nome: "João S.", premio: "Milhar 0473", valor: "40.000", data: "13/02"},
+    {nome: "Maria R.", premio: "Dezena 50", valor: "600", data: "13/02"},
+    {nome: "Carlos T.", premio: "Grupo 19", valor: "180", data: "13/02"},
+    {nome: "Ana P.", premio: "Centena 473", valor: "6.000", data: "10/02"},
+    {nome: "Pedro M.", premio: "Grupo 25", valor: "180", data: "10/02"}
+  ];
+
+  // ========== VARIÁVEIS GLOBAIS ==========
+  let bilhetes = [];
+  let historico = [];
+  let animalSelecionado = null;
+  let animalInfoAtual = null;
+  let filtroBilhetesAtual = 'todos';
+  let pacoteSelecionado = {creditos: 0, preco: 0};
+
+  // ========== FUNÇÕES DE INICIALIZAÇÃO ==========
+  function carregarDadosIniciais() {
+    atualizarTabelaAnimais();
+    atualizarTabelaFederal();
+    atualizarTabelaGanhadores();
+    
+    if (getUser()) {
+      const user = getUser();
+      bilhetes = user.bilhetes || [];
+      historico = user.historico || [];
+      atualizarListaBilhetes();
+    }
+  }
+
+  function atualizarTabelaAnimais() {
+    const container = document.getElementById("tabela-animais");
+    if (!container) return;
+    container.innerHTML = "";
+    
+    animais.forEach(a => {
+      const div = document.createElement("div");
+      div.className = "animal-card";
+      div.onclick = () => abrirModalAnimalInfo(a);
+      div.innerHTML = `
+        <div class="animal-emoji">${a.emoji}</div>
+        <strong>${a.grupo} - ${a.nome}</strong>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function atualizarGridModal() {
+    const container = document.getElementById("modal-animais-grid");
+    if (!container) return;
+    container.innerHTML = "";
+    
+    animais.forEach(a => {
+      const div = document.createElement("div");
+      div.className = `animal-card ${animalSelecionado?.grupo === a.grupo ? 'selected' : ''}`;
+      div.onclick = () => selecionarAnimalModal(a);
+      div.innerHTML = `
+        <div class="animal-emoji">${a.emoji}</div>
+        <strong>${a.nome}</strong>
+        <span style="font-size:0.65rem;">Grupo ${a.grupo}</span>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function atualizarTabelaFederal() {
+    const tbody = document.getElementById("tabela-federal");
+    if (!tbody) return;
+    
+    tbody.innerHTML = sorteiosFederal.map(s => `
+      <tr>
+        <td>${s.concurso}</td>
+        <td>${s.data}</td>
+        <td>${s.p1}</td>
+        <td>${s.p2}</td>
+        <td>${s.p3}</td>
+      </tr>
+    `).join('');
+  }
+
+  function atualizarTabelaGanhadores() {
+    const tbody = document.getElementById("tabela-ganhadores");
+    if (!tbody) return;
+    
+    tbody.innerHTML = ultimosGanhadores.map(g => `
+      <tr>
+        <td>${g.nome}</td>
+        <td>${g.premio}</td>
+        <td>${g.valor}</td>
+        <td>${g.data}</td>
+      </tr>
+    `).join('');
+  }
+
+  // ========== SISTEMA DE BILHETES ==========
+  function criarBilhete(tipo, numeros, valor, animal = null) {
+    const bilhete = {
+      id: Date.now() + Math.random(),
+      tipo,
+      numeros: Array.isArray(numeros) ? numeros : [numeros],
+      valor,
+      animal: animal ? {...animal} : null,
+      data: new Date().toLocaleString('pt-BR'),
+      status: 'pendente',
+      premio: 0,
+      resultado: null
+    };
+    
+    bilhetes.unshift(bilhete);
+    
+    const user = getUser();
+    if (user) {
+      user.bilhetes = bilhetes;
+      localStorage.setItem("userBichoSim", JSON.stringify(user));
+    }
+    
+    atualizarListaBilhetes();
+    return bilhete;
+  }
+
+  function atualizarListaBilhetes() {
+    const lista = document.getElementById("lista-bilhetes");
+    const emptyMsg = document.getElementById("bilhetes-empty");
+    
+    if (!lista) return;
+    
+    const bilhetesFiltrados = bilhetes.filter(b => {
+      if (filtroBilhetesAtual === 'todos') return true;
+      return b.status === filtroBilhetesAtual;
+    });
+    
+    if (bilhetesFiltrados.length === 0) {
+      lista.innerHTML = '';
+      if (emptyMsg) emptyMsg.style.display = 'block';
+    } else {
+      if (emptyMsg) emptyMsg.style.display = 'none';
+      
+      lista.innerHTML = bilhetesFiltrados.map(b => `
+        <div class="bilhete-card">
+          <div class="bilhete-header">
+            <span class="bilhete-numero">${b.numeros.join(', ')}</span>
+            <span class="bilhete-status status-${b.status}">${b.status}</span>
+          </div>
+          <div class="bilhete-info">
+            <div><strong>Tipo:</strong> ${b.tipo}</div>
+            <div><strong>Valor:</strong> ${b.valor}</div>
+            <div><strong>Data:</strong> ${b.data.split(' ')[0]}</div>
+          </div>
+          ${b.animal ? `
+            <div style="font-size:0.75rem; color:#ffa64d;">
+              ${b.animal.emoji} ${b.animal.nome} (Grupo ${b.animal.grupo})
+            </div>
+          ` : ''}
+          ${b.premio > 0 ? `
+            <div style="margin-top:0.5rem; color:#4caf50; font-weight:600;">
+              🏆 Prêmio: ${b.premio} créditos
+            </div>
+          ` : ''}
+          <div class="bilhete-actions">
+            <button onclick="removerBilhete(${b.id})" class="btn-small btn-outline">Remover</button>
+            ${b.status === 'pendente' ? `
+              <button onclick="simularResultadoBilhete(${b.id})" class="btn-small btn-secondary">Simular</button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    document.getElementById("stats-total").innerText = bilhetes.length;
+    document.getElementById("stats-ganhos").innerText = bilhetes.filter(b => b.status === 'ganhou').length;
+    document.getElementById("stats-pendentes").innerText = bilhetes.filter(b => b.status === 'pendente').length;
+  }
+
+  function filtrarBilhetes(filtro) {
+    filtroBilhetesAtual = filtro;
+    atualizarListaBilhetes();
+  }
+
+  function removerBilhete(id) {
+    bilhetes = bilhetes.filter(b => b.id !== id);
+    
+    const user = getUser();
+    if (user) {
+      user.bilhetes = bilhetes;
+      localStorage.setItem("userBichoSim", JSON.stringify(user));
+    }
+    
+    atualizarListaBilhetes();
+  }
+
+  function simularResultadoBilhete(id) {
+    const bilhete = bilhetes.find(b => b.id === id);
+    if (!bilhete) return;
+    
+    const sorteio = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+    const dezenaSorteio = sorteio.slice(-2);
+    const ganhou = Math.random() > 0.7;
+    
+    bilhete.status = ganhou ? 'ganhou' : 'perdeu';
+    bilhete.resultado = sorteio;
+    
+    if (ganhou) {
+      let mult = 1;
+      switch(bilhete.tipo) {
+        case 'grupo': mult = 18; break;
+        case 'dezena': mult = 60; break;
+        case 'centena': mult = 600; break;
+        case 'milhar': mult = 4000; break;
+        case 'duqueDezena': mult = 200; break;
+        case 'ternoDezena': mult = 3000; break;
+        case 'duqueGrupo': mult = 30; break;
+        default: mult = 1;
+      }
+      bilhete.premio = bilhete.valor * mult;
+      
+      const user = getUser();
+      if (user) {
+        user.creditos += bilhete.premio;
+        user.totalGanho = (user.totalGanho || 0) + bilhete.premio;
+        localStorage.setItem("userBichoSim", JSON.stringify(user));
+        updateSaldo();
+        adicionarHistorico('premio', `Ganhou no ${bilhete.tipo} com ${bilhete.numeros.join(',')}`, bilhete.premio, user.creditos);
+      }
+    }
+    
+    const user = getUser();
+    if (user) {
+      user.bilhetes = bilhetes;
+      localStorage.setItem("userBichoSim", JSON.stringify(user));
+    }
+    
+    atualizarListaBilhetes();
+    alert(ganhou ? `🎉 Parabéns! Você ganhou ${bilhete.premio} créditos!` : '😢 Não foi dessa vez...');
+  }
+
+  // ========== HISTÓRICO ==========
+  function adicionarHistorico(tipo, descricao, valor, saldoApos) {
+    const item = {
+      tipo,
+      descricao,
+      valor,
+      saldoApos,
+      data: new Date().toLocaleString('pt-BR'),
+      timestamp: Date.now()
+    };
+    
+    historico.unshift(item);
+    if (historico.length > 50) historico.pop();
+    
+    const user = getUser();
+    if (user) {
+      user.historico = historico;
+      localStorage.setItem("userBichoSim", JSON.stringify(user));
+    }
+  }
+
+  // ========== DECIFRAR SONHOS ==========
+  function decifrarSonho() {
+    const texto = document.getElementById("dreamText").value.toLowerCase();
+    if (!texto) {
+      alert("Digite seu sonho primeiro!");
+      return;
+    }
+    
+    const palavras = texto.split(/\s+/);
+    const numerosSugeridos = [];
+    const animaisSugeridos = [];
+    
+    const mapa = {
+      'cobra': animais[8], 'cachorro': animais[4], 'gato': animais[13],
+      'cavalo': animais[10], 'vaca': animais[24], 'água': animais[14],
+      'fogo': animais[15], 'dinheiro': animais[24], 'passaro': animais[0],
+      'leão': animais[15], 'elefante': animais[11], 'jacaré': animais[14],
+      'borboleta': animais[3], 'coelho': animais[9], 'porco': animais[17],
+      'pavão': animais[18], 'urso': animais[22], 'águia': animais[1],
+      'tigre': animais[21], 'galo': animais[12], 'cabra': animais[5]
+    };
+    
+    for (let palavra of palavras) {
+      for (let [chave, animal] of Object.entries(mapa)) {
+        if (palavra.includes(chave) && !animaisSugeridos.find(a => a.grupo === animal.grupo)) {
+          animaisSugeridos.push(animal);
+          animal.dezenas.forEach(num => {
+            if (!numerosSugeridos.includes(num)) numerosSugeridos.push(num);
+          });
+        }
+      }
+    }
+    
+    if (numerosSugeridos.length === 0) {
+      const animalAleatorio = animais[Math.floor(Math.random() * animais.length)];
+      animaisSugeridos.push(animalAleatorio);
+      numerosSugeridos.push(...animalAleatorio.dezenas.slice(0, 2));
+    }
+    
+    const numerosFinais = numerosSugeridos.slice(0, 6);
+    
+    document.getElementById("dreamNumbers").innerHTML = numerosFinais.map(n => 
+      `<span style="background:rgba(255,87,34,0.2); padding:0.5rem; border-radius:12px;">${n.toString().padStart(2,'0')}</span>`
+    ).join('');
+    
+    document.getElementById("dreamAnimals").innerHTML = animaisSugeridos.slice(0, 3).map(a =>
+      `<span style="background:rgba(255,87,34,0.1); padding:0.5rem; border-radius:12px;">${a.emoji} ${a.nome}</span>`
+    ).join('');
+    
+    document.getElementById("dreamResult").classList.remove("hidden");
+  }
+
+  function limparSonho() {
+    document.getElementById("dreamText").value = '';
+    document.getElementById("dreamResult").classList.add("hidden");
+  }
+
+  // ========== MODAIS ==========
+  function abrirModalAjuda() {
+    document.getElementById("modalAjuda").classList.remove("hidden");
+  }
+
+  function fecharModalAjuda() {
+    document.getElementById("modalAjuda").classList.add("hidden");
+  }
+
+  function mudarTabAjuda(tab) {
+    document.getElementById("tabRegras").classList.remove("active");
+    document.getElementById("tabPremiacoes").classList.remove("active");
+    document.getElementById("tabDicas").classList.remove("active");
+    document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add("active");
+    
+    document.getElementById("ajudaRegrasContent").classList.add("hidden");
+    document.getElementById("ajudaPremiacoesContent").classList.add("hidden");
+    document.getElementById("ajudaDicasContent").classList.add("hidden");
+    document.getElementById(`ajuda${tab.charAt(0).toUpperCase() + tab.slice(1)}Content`).classList.remove("hidden");
+  }
+
+  function mudarTabPrincipal(tab) {
+    document.getElementById("tabApostas").classList.remove("active");
+    document.getElementById("tabBilhetes").classList.remove("active");
+    document.getElementById("tabSorteios").classList.remove("active");
+    document.getElementById("tabSonhos").classList.remove("active");
+    document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add("active");
+    
+    document.getElementById("tabApostasContent").classList.add("hidden");
+    document.getElementById("tabBilhetesContent").classList.add("hidden");
+    document.getElementById("tabSorteiosContent").classList.add("hidden");
+    document.getElementById("tabSonhosContent").classList.add("hidden");
+    document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}Content`).classList.remove("hidden");
+    
+    if (tab === 'bilhetes') {
+      atualizarListaBilhetes();
+    }
+  }
+
+  function mudarTabPerfil(tab) {
+    document.getElementById("tabDados").classList.remove("active");
+    document.getElementById("tabPix").classList.remove("active");
+    document.getElementById("tabHistorico").classList.remove("active");
+    document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add("active");
+    
+    document.getElementById("tabDadosContent").classList.add("hidden");
+    document.getElementById("tabPixContent").classList.add("hidden");
+    document.getElementById("tabHistoricoContent").classList.add("hidden");
+    document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}Content`).classList.remove("hidden");
+  }
+
+  // ========== MODAL ANIMAL INFO ==========
+  function abrirModalAnimalInfo(animal) {
+    animalInfoAtual = animal;
+    
+    const content = document.getElementById("animalInfoContent");
+    content.innerHTML = `
+      <div class="animal-info-header">
+        <div class="animal-info-emoji">${animal.emoji}</div>
+        <div>
+          <h3 style="font-size: 1.8rem;">${animal.nome}</h3>
+          <p style="color: #ffa64d;">Grupo ${animal.grupo.toString().padStart(2, '0')}</p>
+        </div>
+      </div>
+      
+      <div class="animal-info-stats">
+        <div class="stat-row"><span>📊 Dezenas:</span> <strong>${animal.dezenas.map(d => d.toString().padStart(2, '0')).join(', ')}</strong></div>
+        <div class="stat-row"><span>🎯 Frequência:</span> <strong>${animal.frequencia}</strong></div>
+        <div class="stat-row"><span>💰 Multiplicador:</span> <strong>18x no 1º prêmio</strong></div>
+      </div>
+      
+      <div style="margin: 1rem 0;">
+        <h4 style="margin-bottom: 0.25rem;">📜 História</h4>
+        <p style="font-size: 0.85rem; color: #ccc;">${animal.historia}</p>
+      </div>
+      
+      <div style="margin: 1rem 0;">
+        <h4 style="margin-bottom: 0.25rem;">✨ Curiosidades</h4>
+        <p style="font-size: 0.85rem; color: #ccc; white-space: pre-line;">${animal.curiosidades}</p>
+      </div>
+    `;
+    
+    document.getElementById("animalInfoTitle").innerHTML = `Informações: ${animal.emoji} ${animal.nome}`;
+    document.getElementById("modalAnimalInfo").classList.remove("hidden");
+  }
+
+  function fecharModalAnimalInfo() {
+    document.getElementById("modalAnimalInfo").classList.add("hidden");
+    animalInfoAtual = null;
+  }
+
+  function apostarAnimalInfo() {
+    if (animalInfoAtual) {
+      fecharModalAnimalInfo();
+      animalSelecionado = animalInfoAtual;
+      abrirModalAposta();
+    }
+  }
+
+  // ========== MODAL APOSTA ==========
+  function abrirModalAposta() {
+    animalSelecionado = null;
+    document.getElementById("modalAnimalSelecionado").innerHTML = 'Nenhum animal selecionado';
+    document.getElementById("modalNumero").value = '';
+    atualizarGridModal();
+    document.getElementById("modalAposta").classList.remove("hidden");
+  }
+
+  function fecharModalAposta() {
+    document.getElementById("modalAposta").classList.add("hidden");
+  }
+
+  function selecionarAnimalModal(animal) {
+    animalSelecionado = animal;
+    document.getElementById("modalAnimalSelecionado").innerHTML = `Selecionado: ${animal.emoji} ${animal.nome} (Grupo ${animal.grupo})`;
+    document.getElementById("modalNumero").value = animal.grupo.toString().padStart(2, '0');
+    atualizarGridModal();
+  }
+
+  function mudarTipoAposta() {
+    const tipo = document.getElementById("modalTipo").value;
+    const numeroField = document.getElementById("modalNumeroField");
+    
+    if (tipo === 'grupo' && animalSelecionado) {
+      document.getElementById("modalNumero").value = animalSelecionado.grupo.toString().padStart(2, '0');
+    }
+  }
+
+  function confirmarAposta() {
+    const user = getUser();
+    if (!user) return alert("Faça login primeiro!");
+
+    const tipo = document.getElementById("modalTipo").value;
+    const valor = parseInt(document.getElementById("modalValor").value);
+    const numeroStr = document.getElementById("modalNumero").value.trim();
+
+    if (valor < 1 || valor > user.creditos) return alert("Saldo insuficiente ou valor inválido!");
+
+    let numeros = [];
+    if (tipo === 'grupo') {
+      if (!animalSelecionado) return alert("Selecione um animal!");
+      numeros = [animalSelecionado.grupo];
+    } else {
+      if (!numeroStr) return alert("Digite os números!");
+      numeros = numeroStr.split(',').map(n => n.trim());
+    }
+
+    user.creditos -= valor;
+    user.totalApostado = (user.totalApostado || 0) + valor;
+    localStorage.setItem("userBichoSim", JSON.stringify(user));
+    
+    const descricao = `Aposta: ${tipo} - ${numeros.join(',')} ${animalSelecionado ? animalSelecionado.emoji : ''}`;
+    adicionarHistorico('aposta', descricao, -valor, user.creditos);
+    
+    criarBilhete(tipo, numeros, valor, animalSelecionado);
+    
+    updateSaldo();
+    fecharModalAposta();
+    alert("✅ Aposta registrada! Veja em Meus Bilhetes");
+  }
+
+  // ========== MODAL TRANSFERÊNCIA ==========
+  function abrirModalTransferencia() {
+    document.getElementById("modalTransferencia").classList.remove("hidden");
+    document.getElementById("transferenciaStatus").innerHTML = '';
+  }
+
+  function fecharModalTransferencia() {
+    document.getElementById("modalTransferencia").classList.add("hidden");
+  }
+
+  function confirmarTransferencia() {
+    const user = getUser();
+    if (!user) return;
+
+    const tipo = document.getElementById("transferenciaTipo").value;
+    const destino = document.getElementById("transferenciaDestino").value.trim();
+    const valor = parseInt(document.getElementById("transferenciaValor").value);
+
+    if (!destino) return alert("Digite o destino!");
+    if (valor < 1 || valor > user.creditos) return alert("Saldo insuficiente!");
+
+    user.creditos -= valor;
+    localStorage.setItem("userBichoSim", JSON.stringify(user));
+    
+    const descricao = `Transferência ${tipo} para ${destino}`;
+    adicionarHistorico('transferencia', descricao, -valor, user.creditos);
+    
+    updateSaldo();
+    document.getElementById("transferenciaStatus").innerHTML = '✅ Transferência realizada!';
+    setTimeout(fecharModalTransferencia, 1500);
+  }
+
+  // ========== MODAL COMPRA CRÉDITOS ==========
+  function abrirModalCompraCredits() {
+    pacoteSelecionado = {creditos: 0, preco: 0};
+    document.querySelectorAll('.credit-option').forEach(opt => opt.classList.remove('selected'));
+    document.getElementById("pixSimulado").style.display = 'none';
+    document.getElementById("compraStatus").innerHTML = '';
+    document.getElementById("btnSimularPagamento").disabled = true;
+    document.getElementById("modalCompraCredits").classList.remove("hidden");
+  }
+
+  function fecharModalCompraCredits() {
+    document.getElementById("modalCompraCredits").classList.add("hidden");
+  }
+
+  function selecionarPacote(creditos, preco) {
+    pacoteSelecionado = {creditos, preco};
+    
+    document.querySelectorAll('.credit-option').forEach(opt => opt.classList.remove('selected'));
+    document.getElementById(`pacote${creditos}`).classList.add('selected');
+    
+    document.getElementById("pixSimulado").style.display = 'block';
+    document.getElementById("btnSimularPagamento").disabled = false;
+    
+    const codigoPix = `00020126580014br.gov.bcb.pix0136simulado${creditos}cred@educacional.com5204000053039865404${preco.toFixed(2).replace('.', '')}5802BR5913Jogo do Bicho6008Sao Paulo62070503***6304E1B3`;
+    document.getElementById("pixCode").innerText = codigoPix;
+    
+    document.getElementById("compraStatus").innerHTML = `✅ Pacote selecionado: ${creditos} créditos por R$ ${preco.toFixed(2)}`;
+  }
+
+  function copiarChavePix() {
+    const pixCode = document.getElementById("pixCode").innerText;
+    navigator.clipboard.writeText(pixCode).then(() => {
+      alert("✅ Código PIX copiado! (Simulação)");
+    });
+  }
+
+  function simularPagamentoPix() {
+    if (pacoteSelecionado.creditos === 0) {
+      alert("Selecione um pacote primeiro!");
+      return;
+    }
+    
+    const user = getUser();
+    if (!user) return;
+    
+    user.creditos += pacoteSelecionado.creditos;
+    user.totalCompras = (user.totalCompras || 0) + pacoteSelecionado.preco;
+    localStorage.setItem("userBichoSim", JSON.stringify(user));
+    
+    adicionarHistorico('compra', `Compra de ${pacoteSelecionado.creditos} créditos via PIX`, pacoteSelecionado.creditos, user.creditos);
+    
+    updateSaldo();
+    document.getElementById("compraStatus").innerHTML = `✅ Pagamento simulado! ${pacoteSelecionado.creditos} créditos adicionados!`;
+    document.getElementById("btnSimularPagamento").disabled = true;
+    
+    setTimeout(fecharModalCompraCredits, 2000);
+  }
+
+  // ========== PERFIL ==========
+  function abrirPerfil() {
+    const user = getUser();
+    if (!user) {
+      alert("Faça login primeiro!");
+      return;
+    }
+
+    document.getElementById("modalNome").innerText = user.nome;
+    document.getElementById("modalEmail").innerText = user.email;
+    document.getElementById("modalTelefone").innerText = user.telefone ? `📞 ${user.telefone}` : '';
+    document.getElementById("modalSaldo").innerText = user.creditos;
+    document.getElementById("modalTotalApostado").innerText = user.totalApostado || 0;
+    document.getElementById("modalTotalGanho").innerText = user.totalGanho || 0;
+    document.getElementById("modalTotalCompras").innerText = user.totalCompras ? `R$ ${user.totalCompras.toFixed(2)}` : 'R$ 0,00';
+    document.getElementById("modalUltimoAcesso").innerText = user.ultimoAcesso || new Date().toLocaleDateString('pt-BR');
+    
+    document.getElementById("modalAvatar").innerText = user.nome.charAt(0).toUpperCase();
+    
+    if (user.pixKey) {
+      document.getElementById("pixDisplay").innerHTML = `<strong>${user.pixKeyType || 'Chave'}:</strong> ${user.pixKey}`;
+    } else {
+      document.getElementById("pixDisplay").innerHTML = 'Nenhuma chave cadastrada';
+    }
+
+    const modalHistorico = document.getElementById("modalHistoricoLista");
+    if (modalHistorico && historico.length > 0) {
+      modalHistorico.innerHTML = historico.slice(0, 10).map(item => `
+        <div class="history-item ${item.tipo}" style="border-left-color: ${item.tipo === 'aposta' ? '#ff9800' : item.tipo === 'premio' ? '#4caf50' : '#33cc66'}; padding:0.5rem; margin-bottom:0.5rem; background:rgba(255,255,255,0.02); border-radius:12px;">
+          <div style="font-size:0.7rem;">${item.descricao}</div>
+          <div style="display:flex; justify-content:space-between;">
+            <span class="history-date">${item.data}</span>
+            <span class="history-value ${item.valor > 0 ? 'history-positive' : 'history-negative'}" style="font-weight:600;">${item.valor > 0 ? '+' : ''}${item.valor}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById("modalPerfil").classList.remove("hidden");
+  }
+
+  function fecharPerfil() {
+    document.getElementById("modalPerfil").classList.add("hidden");
+  }
+
+  function salvarChavePix() {
+    const user = getUser();
+    if (!user) return;
+
+    const tipo = document.getElementById("tipoChavePix").value;
+    const valor = document.getElementById("valorChavePix").value.trim();
+
+    if (!valor) {
+      alert("Digite uma chave PIX válida");
+      return;
+    }
+
+    user.pixKey = valor;
+    user.pixKeyType = tipo;
+    localStorage.setItem("userBichoSim", JSON.stringify(user));
+
+    document.getElementById("pixDisplay").innerHTML = `<strong>${tipo}:</strong> ${valor}`;
+    document.getElementById("valorChavePix").value = '';
+    
+    alert("✅ Chave PIX salva!");
+  }
+
+  function removerChavePix() {
+    const user = getUser();
+    if (!user) return;
+
+    user.pixKey = null;
+    user.pixKeyType = null;
+    localStorage.setItem("userBichoSim", JSON.stringify(user));
+
+    document.getElementById("pixDisplay").innerHTML = 'Nenhuma chave cadastrada';
+    alert("Chave PIX removida");
+  }
+
+  function logout() {
+    localStorage.removeItem("userBichoSim");
+    bilhetes = [];
+    historico = [];
+    document.getElementById("cadastro-section").classList.remove("hidden");
+    document.getElementById("main-content").classList.add("hidden");
+    document.getElementById("modalPerfil").classList.add("hidden");
+    document.getElementById("profileInitial").innerText = "👤";
+  }
+
+  // ========== USUÁRIO ==========
+  function getUser() {
+    return JSON.parse(localStorage.getItem("userBichoSim"));
+  }
+
+  function updateSaldo() {
+    const user = getUser();
+    if (user) {
+      document.getElementById("saldo").innerHTML = `
+        <span>💰 ${user.creditos} créditos</span>
+        <button class="add-credits-btn" onclick="abrirModalCompraCredits()">+ Adicionar</button>
+      `;
+    }
+  }
+
+  function cadastrarOuLogar() {
+    const nome = document.getElementById("nome").value.trim() || "Visitante";
+    const email = document.getElementById("email").value.trim() || "demo@email.com";
+    const telefone = document.getElementById("telefone").value.trim() || "";
+
+    let user = getUser();
+    if (!user || user.email !== email) {
+      user = {
+        nome, email, telefone,
+        creditos: 1000,
+        bilhetes: [],
+        historico: [],
+        totalApostado: 0,
+        totalGanho: 0,
+        totalCompras: 0,
+        pixKey: null,
+        pixKeyType: null,
+        ultimoAcesso: new Date().toLocaleDateString('pt-BR')
+      };
+      localStorage.setItem("userBichoSim", JSON.stringify(user));
+    }
+    
+    bilhetes = user.bilhetes || [];
+    historico = user.historico || [];
+
+    document.getElementById("cadastro-section").classList.add("hidden");
+    document.getElementById("main-content").classList.remove("hidden");
+    document.getElementById("profileInitial").innerText = nome.charAt(0).toUpperCase();
+    updateSaldo();
+    atualizarListaBilhetes();
+  }
+
+  // ========== INICIALIZAÇÃO ==========
+  carregarDadosIniciais();
+  
+  if (getUser()) {
+    const user = getUser();
+    bilhetes = user.bilhetes || [];
+    historico = user.historico || [];
+    document.getElementById("cadastro-section").classList.add("hidden");
+    document.getElementById("main-content").classList.remove("hidden");
+    document.getElementById("profileInitial").innerText = user.nome.charAt(0).toUpperCase();
+    updateSaldo();
+    atualizarListaBilhetes();
+  } else {
+    document.getElementById("nome").value = "Aluno Direito";
+    document.getElementById("email").value = "aluno@faculdade.br";
+  }
+</script>
+</body>
+</html>

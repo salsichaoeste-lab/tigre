@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>BET.mobile • odds ao vivo (API real)</title>
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0c121c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 8px 0;
+        }
+
+        .phone-mock {
+            max-width: 400px;
+            width: 100%;
+            background: #f5f7fc;
+            border-radius: 40px 40px 24px 24px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 8px #2d3e5f;
+            overflow: hidden;
+            position: relative;
+            height: 750px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px 4px;
+            background: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .app-header {
+            background: white;
+            padding: 4px 16px 0 16px;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(145deg, #0f2027, #203a43);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            background: gold;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 18px;
+            color: #1e293b;
+            font-size: 20px;
+        }
+
+        .balance-chip {
+            background: #eef3fa;
+            border-radius: 40px;
+            padding: 8px 16px;
+            margin: 8px 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            border: 1px solid #dbe5f0;
+        }
+        .balance-chip .label {
+            color: #465a75;
+        }
+        .balance-chip .value {
+            font-size: 20px;
+            color: #0a2540;
+        }
+        .balance-chip .actions i {
+            background: white;
+            padding: 8px;
+            border-radius: 30px;
+            margin-left: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .tab-bar {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 4px 0 0 0;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0 12px;
+            font-weight: 600;
+            color: #6f7d98;
+            border-bottom: 3px solid transparent;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .tab i {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+        .tab.active {
+            color: #13294b;
+            border-bottom: 3px solid #13294b;
+            font-weight: 700;
+        }
+        .tab.active i {
+            color: #13294b;
+        }
+
+        .page-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 16px 20px;
+            background: #f5f7fc;
+            scrollbar-width: thin;
+        }
+
+        .page {
+            display: none;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        .sports-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 0 12px;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .sport-chip {
+            background: white;
+            border: 1px solid #dee7f0;
+            border-radius: 40px;
+            padding: 10px 18px;
+            font-weight: 600;
+            color: #1e2f4a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            cursor: pointer;
+        }
+        .sport-chip i {
+            margin-right: 6px;
+            color: #3f5e8c;
+        }
+        .sport-chip.active {
+            background: #13294b;
+            color: white;
+            border-color: #13294b;
+        }
+        .sport-chip.active i {
+            color: gold;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e3eaf2;
+        }
+        .league {
+            font-size: 13px;
+            color: #4a6180;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .team-block {
+            text-align: center;
+            width: 40%;
+        }
+        .team-name {
+            font-weight: 800;
+            font-size: 16px;
+        }
+        .team-sub {
+            font-size: 11px;
+            color: #6b7f9c;
+        }
+        .vs {
+            background: #eef2f8;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #2a3e60;
+        }
+        .odds {
+            display: flex;
+            gap: 8px;
+        }
+        .odd-item {
+            flex: 1;
+            background: #f1f6fd;
+            border-radius: 20px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #14273e;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .odd-item small {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            color: #7f8fa0;
+        }
+        .odd-item:active {
+            background: #d9e5ff;
+            border-color: #13294b;
+        }
+
+        .live-badge {
+            background: #e03a4e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .game-tile {
+            background: linear-gradient(145deg, #17212b, #0c1622);
+            border-radius: 24px;
+            padding: 24px 12px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+        }
+        .game-tile i {
+            font-size: 42px;
+            color: gold;
+            margin-bottom: 8px;
+        }
+        .game-tile span {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            background: #13294b;
+            width: 70px;
+            height: 70px;
+            border-radius: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: gold;
+            font-size: 32px;
+        }
+        .history-item {
+            background: white;
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #e0e9f2;
+        }
+
+        .footer-pwa {
+            text-align: center;
+            font-size: 10px;
+            color: #8898b0;
+            padding: 8px 0 4px;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 30px;
+            color: #4a6180;
+        }
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-mock">
+    <div class="status-bar">
+        <span>9:41</span>
+        <span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span>
+    </div>
+
+    <div class="app-header">
+        <div class="header-top">
+            <div class="logo">BET<span>.mobile</span></div>
+            <div class="header-icons">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-question"></i>
+            </div>
+        </div>
+        <div class="balance-chip" id="globalBalance">
+            <span class="label"><i class="fa-regular fa-credit-card"></i> Saldo</span>
+            <span class="value">R$ 2.458,90</span>
+            <span class="actions">
+                <i class="fa-solid fa-plus" id="depositBtn"></i>
+                <i class="fa-solid fa-arrow-right-from-bracket" id="withdrawBtn"></i>
+            </span>
+        </div>
+        <div class="tab-bar">
+            <div class="tab active" data-tab="home"><i class="fa-solid fa-house"></i>Início</div>
+            <div class="tab" data-tab="live"><i class="fa-solid fa-tower-broadcast"></i>Ao vivo</div>
+            <div class="tab" data-tab="casino"><i class="fa-solid fa-dice"></i>Cassino</div>
+            <div class="tab" data-tab="profile"><i class="fa-regular fa-user"></i>Perfil</div>
+        </div>
+    </div>
+
+    <div class="page-container" id="pageContainer">
+        <!-- PÁGINA INÍCIO -->
+        <div class="page active-page" id="homePage">
+            <div class="sports-scroll" id="sportsScroll">
+                <div class="sport-chip active" data-sport="soccer_brazil_campeonato"><i class="fa-solid fa-futbol"></i> Brasileirão</div>
+                <div class="sport-chip" data-sport="soccer_epl"><i class="fa-solid fa-futbol"></i> Premier League</div>
+                <div class="sport-chip" data-sport="soccer_uefa_champs_league"><i class="fa-solid fa-futbol"></i> Champions</div>
+                <div class="sport-chip" data-sport="soccer_spain_la_liga"><i class="fa-solid fa-futbol"></i> La Liga</div>
+                <div class="sport-chip" data-sport="soccer_italy_serie_a"><i class="fa-solid fa-futbol"></i> Serie A</div>
+            </div>
+
+            <div style="background:#0f212e; color:white; border-radius:28px; padding:14px 20px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
+                <div><span class="live-badge">AO VIVO</span> <strong>Odds em tempo real</strong> <span style="opacity:0.8; display:block; font-size:13px;">atualização automática</span></div>
+                <button style="background:gold; border:none; border-radius:30px; padding:12px 22px; font-weight:800;" id="watchLiveBtn">Atualizar</button>
+            </div>
+
+            <h4 style="margin-bottom:8px;" id="leagueTitle">⚽ Brasileirão - odds</h4>
+            <div id="oddsContainer">
+                <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando odds...</div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin:16px 0 10px;">
+                <h4>🔥 Crash & Casino</h4>
+                <span style="color:#2563eb;">ver todos</span>
+            </div>
+            <div class="game-grid">
+                <div class="game-tile"><i class="fa-solid fa-plane"></i><span>Aviator</span></div>
+                <div class="game-tile"><i class="fa-solid fa-dice"></i><span>Spaceman</span></div>
+                <div class="game-tile"><i class="fa-solid fa-gem"></i><span>Mines</span></div>
+                <div class="game-tile"><i class="fa-solid fa-crown"></i><span>Penalty</span></div>
+            </div>
+        </div>
+
+        <!-- PÁGINA AO VIVO (idêntica à home mas filtro diferente) -->
+        <div class="page" id="livePage">
+            <h3 style="margin-bottom:16px;"><i class="fa-solid fa-tower-broadcast" style="color:#e03a4e;"></i> Eventos ao vivo</h3>
+            <div id="liveOddsContainer">
+                <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando jogos ao vivo...</div>
+            </div>
+        </div>
+
+        <!-- PÁGINA CASSINO -->
+        <div class="page" id="casinoPage">
+            <h3 style="margin-bottom:16px;"><i class="fa-regular fa-gem" style="color:#b8860b;"></i> Jogos de cassino</h3>
+            <div class="game-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="game-tile"><i class="fa-solid fa-plane"></i><span>Aviator</span><small style="display:block; opacity:0.7;">original</small></div>
+                <div class="game-tile"><i class="fa-solid fa-rocket"></i><span>Spaceman</span><small>1000x</small></div>
+                <div class="game-tile"><i class="fa-solid fa-bomb"></i><span>Mines</span><small>clássico</small></div>
+                <div class="game-tile"><i class="fa-regular fa-star"></i><span>Fruit Party</span><small>slot</small></div>
+                <div class="game-tile"><i class="fa-solid fa-dragon"></i><span>Dragon</span><small>crash</small></div>
+                <div class="game-tile"><i class="fa-solid fa-robot"></i><span>Robbo</span><small>novo</small></div>
+            </div>
+            <div style="background:#ffd966; border-radius:26px; padding:18px; margin-top:20px;">
+                <span style="font-weight:800;">🎁 Bônus de boas-vindas</span><br>
+                <span>Gire 50 rodadas grátis</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA PERFIL -->
+        <div class="page" id="profilePage">
+            <div class="profile-header">
+                <div class="avatar"><i class="fa-regular fa-user"></i></div>
+                <div><h3>João Silva</h3><span>joao.s@email.com</span><br><small>membro desde 2024</small></div>
+            </div>
+            <div style="background:white; border-radius:20px; padding:16px; margin-bottom:20px;">
+                <p><i class="fa-regular fa-credit-card"></i> ID: 4872CCB</p>
+                <p><i class="fa-regular fa-clock"></i> Último acesso: agora</p>
+            </div>
+            <h4>📋 Histórico de apostas</h4>
+            <div class="history-item"><span>FLA x FLU</span> <span>R$ 50 <span style="color:green;">ganhou</span></span></div>
+            <div class="history-item"><span>MCI x RMA</span> <span>R$ 20 <span style="color:red">perdeu</span></span></div>
+            <div class="history-item"><span>Aviator</span> <span>R$ 10 <span style="color:green;">R$ 240</span></span></div>
+            <div style="margin-top:24px;">
+                <button style="background:#13294b; color:white; border:none; border-radius:30px; padding:14px; width:100%; font-weight:bold;">Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-pwa">
+        <i class="fa-solid fa-arrow-up-from-bracket"></i> instalar app • <i class="fa-regular fa-bell"></i> notificações ativas
+    </div>
+</div>
+
+<script>
+    (function() {
+        // CONFIGURAÇÃO - SUA CHAVE API
+        const API_KEY = 'e133e1a08982dd5448287b7cc4cce875';
+        const BASE_URL = 'https://api.the-odds-api.com/v4/sports';
+        
+        // Estado da aplicação
+        let currentSport = 'soccer_brazil_campeonato'; // Brasileirão como padrão
+        let balance = 2458.90;
+        
+        // Elementos DOM
+        const balanceSpan = document.querySelector('.balance-chip .value');
+        const oddsContainer = document.getElementById('oddsContainer');
+        const liveOddsContainer = document.getElementById('liveOddsContainer');
+        const leagueTitle = document.getElementById('leagueTitle');
+        const sportChips = document.querySelectorAll('.sport-chip');
+        const tabs = document.querySelectorAll('.tab');
+        const pages = {
+            home: document.getElementById('homePage'),
+            live: document.getElementById('livePage'),
+            casino: document.getElementById('casinoPage'),
+            profile: document.getElementById('profilePage')
+        };
+
+        // Atualizar exibição do saldo
+        function updateBalanceDisplay() {
+            if (balanceSpan) {
+                balanceSpan.innerText = `R$ ${balance.toFixed(2).replace('.', ',')}`;
+            }
+        }
+
+        // Função para buscar odds da API
+        async function fetchOdds(sportKey, isLive = false) {
+            try {
+                // Para eventos ao vivo, usamos o mesmo endpoint mas podemos filtrar depois
+                const url = `${BASE_URL}/${sportKey}/odds/?apiKey=${API_KEY}&regions=br&markets=h2h&oddsFormat=decimal`;
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Erro HTTP: ${response.status}`);
+                }
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Erro ao buscar odds:', error);
+                return null;
+            }
+        }
+
+        // Renderizar cards de odds
+        function renderOdds(events, container, isLive = false) {
+            if (!container) return;
+            
+            if (!events || events.length === 0) {
+                container.innerHTML = '<div class="error-message">Nenhum evento encontrado para esta liga.</div>';
+                return;
+            }
+
+            // Filtrar apenas eventos ao vivo se necessário
+            let eventsToRender = events;
+            if (isLive) {
+                eventsToRender = events.filter(e => e.commence_time && new Date(e.commence_time) < new Date());
+                if (eventsToRender.length === 0) {
+                    container.innerHTML = '<div class="error-message">Nenhum evento ao vivo no momento.</div>';
+                    return;
+                }
+            } else {
+                // Limitar a 5 eventos para não poluir
+                eventsToRender = events.slice(0, 5);
+            }
+
+            let html = '';
+            eventsToRender.forEach(event => {
+                // Pegar as odds do primeiro bookmaker disponível
+                const bookmaker = event.bookmakers && event.bookmakers[0];
+                const h2hMarket = bookmaker?.markets?.find(m => m.key === 'h2h');
+                const outcomes = h2hMarket?.outcomes || [];
+                
+                // Encontrar odds para casa, empate, fora (assumindo ordem)
+                const homeOdds = outcomes.find(o => o.name === event.home_team)?.price || '?';
+                const awayOdds = outcomes.find(o => o.name === event.away_team)?.price || '?';
+                // Para empate, tentamos encontrar um outcome sem nome de time (ou 'Draw')
+                const drawOutcome = outcomes.find(o => o.name !== event.home_team && o.name !== event.away_team);
+                const drawOdds = drawOutcome?.price || '?';
+
+                // Formatar data/hora
+                const commenceTime = new Date(event.commence_time).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                
+                html += `
+                    <div class="event-card" data-event-id="${event.id}">
+                        <div class="league">
+                            ${isLive ? '<span class="live-badge">LIVE</span>' : ''}
+                            <i class="fa-regular fa-futbol"></i> ${event.sport_title || 'Futebol'}
+                            ${!isLive ? `<span style="float:right; font-weight:400;">${commenceTime}</span>` : ''}
+                        </div>
+                        <div class="teams">
+                            <div class="team-block">
+                                <span class="team-name">${event.home_team}</span>
+                                <span class="team-sub">casa</span>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team-block">
+                                <span class="team-name">${event.away_team}</span>
+                                <span class="team-sub">fora</span>
+                            </div>
+                        </div>
+                        <div class="odds">
+                            <div class="odd-item" data-odd="${homeOdds}">
+                                ${homeOdds} <small>casa</small>
+                            </div>
+                            <div class="odd-item" data-odd="${drawOdds}">
+                                ${drawOdds} <small>empate</small>
+                            </div>
+                            <div class="odd-item" data-odd="${awayOdds}">
+                                ${awayOdds} <small>fora</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Adicionar eventos de clique nas odds
+            document.querySelectorAll('.odd-item').forEach(odd => {
+                odd.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const oddValue = this.getAttribute('data-odd');
+                    if (oddValue && oddValue !== '?') {
+                        // Feedback visual
+                        this.style.backgroundColor = '#ffe28f';
+                        this.style.color = '#000';
+                        setTimeout(() => {
+                            this.style.backgroundColor = '';
+                            this.style.color = '';
+                        }, 200);
+                        
+                        // Descontar saldo (R$25 de aposta)
+                        if (balance >= 25) {
+                            balance -= 25;
+                            alert(`✅ Aposta de R$25 na odd ${oddValue} adicionada!`);
+                        } else {
+                            alert('⚠️ Saldo insuficiente');
+                        }
+                        updateBalanceDisplay();
+                    } else {
+                        alert('Odds não disponíveis no momento');
+                    }
+                });
+            });
+        }
+
+        // Carregar odds para a página inicial
+        async function loadHomeOdds(sportKey) {
+            oddsContainer.innerHTML = '<div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando odds...</div>';
+            
+            // Atualizar título
+            const sportNames = {
+                'soccer_brazil_campeonato': 'Brasileirão',
+                'soccer_epl': 'Premier League',
+                'soccer_uefa_champs_league': 'Champions League',
+                'soccer_spain_la_liga': 'La Liga',
+                'soccer_italy_serie_a': 'Serie A'
+            };
+            leagueTitle.innerText = `⚽ ${sportNames[sportKey] || sportKey} - odds`;
+
+            const events = await fetchOdds(sportKey);
+            renderOdds(events, oddsContainer);
+        }
+
+        // Carregar odds para página ao vivo
+        async function loadLiveOdds() {
+            liveOddsContainer.innerHTML = '<div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando jogos ao vivo...</div>';
+            
+            // Buscar múltiplas ligas para a página ao vivo
+            const sports = ['soccer_brazil_campeonato', 'soccer_epl', 'soccer_uefa_champs_league'];
+            let allEvents = [];
+            
+            for (const sport of sports) {
+                const events = await fetchOdds(sport);
+                if (events && events.length) {
+                    allEvents = allEvents.concat(events);
+                }
+            }
+            
+            // Renderizar apenas eventos que já começaram (ao vivo)
+            renderOdds(allEvents, liveOddsContainer, true);
+        }
+
+        // Configurar listeners dos chips de esporte
+        sportChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                sportChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const sportKey = this.getAttribute('data-sport');
+                if (sportKey) {
+                    currentSport = sportKey;
+                    loadHomeOdds(sportKey);
+                }
+            });
+        });
+
+        // Gerenciamento de abas
+        function activateTab(tabId) {
+            tabs.forEach(t => {
+                const data = t.getAttribute('data-tab');
+                if (data === tabId) {
+                    t.classList.add('active');
+                } else {
+                    t.classList.remove('active');
+                }
+            });
+            
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.remove('active-page');
+            });
+            
+            if (pages[tabId]) {
+                pages[tabId].classList.add('active-page');
+                
+                // Carregar dados específicos da aba
+                if (tabId === 'live') {
+                    loadLiveOdds();
+                } else if (tabId === 'home') {
+                    loadHomeOdds(currentSport);
+                }
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = tab.getAttribute('data-tab');
+                activateTab(tabId);
+            });
+        });
+
+        // Botões de ação
+        document.getElementById('depositBtn').addEventListener('click', () => {
+            alert('💳 Depósito rápido via PIX (simulação)');
+        });
+        
+        document.getElementById('withdrawBtn').addEventListener('click', () => {
+            alert(`💰 Saque disponível: R$ ${balance.toFixed(2)} (demo)`);
+        });
+
+        // Botão "Atualizar" no banner
+        document.getElementById('watchLiveBtn').addEventListener('click', () => {
+            if (document.getElementById('homePage').classList.contains('active-page')) {
+                loadHomeOdds(currentSport);
+            } else if (document.getElementById('livePage').classList.contains('active-page')) {
+                loadLiveOdds();
+            }
+        });
+
+        // Jogos de cassino
+        document.querySelectorAll('.game-tile').forEach(tile => {
+            tile.addEventListener('click', () => {
+                const nome = tile.querySelector('span')?.innerText || 'Jogo';
+                if (balance >= 10) {
+                    balance -= 10;
+                    alert(`🎮 Abrindo ${nome} - R$10 apostados (demo)`);
+                } else {
+                    alert('⚠️ Saldo baixo');
+                }
+                updateBalanceDisplay();
+            });
+        });
+
+        // Inicialização
+        updateBalanceDisplay();
+        loadHomeOdds(currentSport);
+        
+        // Atualizar odds a cada 60 segundos (respeitando limites da API gratuita)
+        setInterval(() => {
+            if (document.getElementById('homePage').classList.contains('active-page')) {
+                loadHomeOdds(currentSport);
+            } else if (document.getElementById('livePage').classList.contains('active-page')) {
+                loadLiveOdds();
+            }
+        }, 60000);
+
+        console.log('App integrado com The Odds API (chave: e133e1a08982dd5448287b7cc4cce875)');
+    })();
+</script>
+</body>
+</html>
